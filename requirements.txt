@@ -1,5 +1,8 @@
-PyQt6
+pytest
+pytest-asyncio
 httpx
 bcrypt
 sqlalchemy
-numpy
+PyQt6
+numpyQtAwesome
+QtAwesome

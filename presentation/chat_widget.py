@@ -1,7 +1,8 @@
 import asyncio
 from PyQt6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout,
-                             QTextEdit, QLineEdit, QPushButton, QMessageBox, QFileDialog)
+                             QTextEdit, QLineEdit, QPushButton, QFileDialog)
 from PyQt6.QtCore import pyqtSignal, QThread, QObject, pyqtSlot
+import qtawesome as qta
 from application.chat_service import ChatService
 
 class WorkerSignals(QObject):
@@ -45,35 +46,47 @@ class ChatWidget(QWidget):
 
     def init_ui(self):
         layout = QVBoxLayout()
+
         toolbar = QHBoxLayout()
-        new_conv_btn = QPushButton("Nouvelle conversation")
+        new_conv_btn = QPushButton(" Nouvelle conversation")
+        new_conv_btn.setIcon(qta.icon('fa5s.plus', color='#CDD6F4'))
         new_conv_btn.clicked.connect(self.new_conversation)
         toolbar.addWidget(new_conv_btn)
-        export_btn = QPushButton("Exporter (Markdown)")
+
+        export_btn = QPushButton(" Exporter")
+        export_btn.setIcon(qta.icon('fa5s.download', color='#CDD6F4'))
         export_btn.clicked.connect(self.export_conversation)
         toolbar.addWidget(export_btn)
         layout.addLayout(toolbar)
 
         self.chat_display = QTextEdit()
         self.chat_display.setReadOnly(True)
+        self.chat_display.setObjectName("chatDisplay")
         layout.addWidget(self.chat_display)
 
         input_layout = QHBoxLayout()
         self.input_line = QLineEdit()
         self.input_line.setPlaceholderText("Votre message...")
+        self.input_line.setObjectName("messageInput")
         self.input_line.returnPressed.connect(self.send_message)
         input_layout.addWidget(self.input_line)
-        send_btn = QPushButton("Envoyer")
+
+        send_btn = QPushButton(" Envoyer")
+        send_btn.setIcon(qta.icon('fa5s.paper-plane', color='#CDD6F4'))
         send_btn.clicked.connect(self.send_message)
         input_layout.addWidget(send_btn)
-        stop_btn = QPushButton("Stop")
+
+        stop_btn = QPushButton(" Stop")
+        stop_btn.setIcon(qta.icon('fa5s.stop', color='#CDD6F4'))
         stop_btn.clicked.connect(self.stop_generation)
         input_layout.addWidget(stop_btn)
-        regen_btn = QPushButton("Régénérer")
+
+        regen_btn = QPushButton(" Régénérer")
+        regen_btn.setIcon(qta.icon('fa5s.redo', color='#CDD6F4'))
         regen_btn.clicked.connect(self.regenerate)
         input_layout.addWidget(regen_btn)
-        layout.addLayout(input_layout)
 
+        layout.addLayout(input_layout)
         self.setLayout(layout)
 
     def new_conversation(self):

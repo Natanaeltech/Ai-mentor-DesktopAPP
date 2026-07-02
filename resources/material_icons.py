@@ -1,0 +1,23 @@
+# Codes Unicode des icônes Material Design (Material Icons Regular)
+ICONS = {
+    "chat":          "\ue0b7",
+    "history":       "\ue889",
+    "roadmap":       "\uea71",
+    "quiz":          "\uea4c",
+    "documents":     "\ue873",
+    "stats":         "\uea38",
+    "settings":      "\ue8b8",
+    "send":          "\ue163",
+    "stop":          "\ue047",
+    "regenerate":    "\ue5d5",
+    "delete":        "\ue872",
+    "favorite":      "\ue838",
+    "unfavorite":    "\ue83a",
+    "new_chat":      "\ue145",
+    "export":        "\ue2c6",
+    "search":        "\ue8b6",
+    "user":          "\ue7fd",
+    "lock":          "\ue899",
+    "mail":          "\ue158",
+    "logout":        "\ue9ba",
+}

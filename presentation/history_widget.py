@@ -1,5 +1,5 @@
 from PyQt6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QListWidget,
-                             QPushButton, QInputDialog, QMessageBox, QLabel)
+                             QPushButton, QLabel)
 
 class HistoryWidget(QWidget):
     def __init__(self, conv_service, chat_service, main_window):
@@ -7,32 +7,36 @@ class HistoryWidget(QWidget):
         self.conv_service = conv_service
         self.chat_service = chat_service
         self.main_window = main_window
-        layout = QVBoxLayout()
-        layout.addWidget(QLabel("Conversations"))
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(24, 24, 24, 24)
+        layout.setSpacing(12)
+
+        # Titre Conversations
+        conv_title = QLabel("Conversations")
+        conv_title.setObjectName("heading")
+        layout.addWidget(conv_title)
+
         self.list_conv = QListWidget()
+        self.list_conv.setObjectName("historyList")
         self.refresh_conversations()
         layout.addWidget(self.list_conv)
 
         btn_layout = QHBoxLayout()
-        open_btn = QPushButton("Ouvrir")
-        open_btn.clicked.connect(self.open_selected)
-        rename_btn = QPushButton("Renommer")
-        rename_btn.clicked.connect(self.rename_selected)
-        fav_btn = QPushButton("Favori")
-        fav_btn.clicked.connect(self.toggle_fav)
-        del_btn = QPushButton("Supprimer")
-        del_btn.clicked.connect(self.delete_selected)
-        btn_layout.addWidget(open_btn)
-        btn_layout.addWidget(rename_btn)
-        btn_layout.addWidget(fav_btn)
-        btn_layout.addWidget(del_btn)
+        btn_layout.addWidget(QPushButton("Ouvrir"))
+        btn_layout.addWidget(QPushButton("Renommer"))
+        btn_layout.addWidget(QPushButton("Favori"))
+        btn_layout.addWidget(QPushButton("Supprimer"))
         layout.addLayout(btn_layout)
 
-        layout.addWidget(QLabel("Historique de connexions"))
+        # Titre Historique de connexions
+        login_title = QLabel("Historique de connexions")
+        login_title.setObjectName("heading")
+        layout.addWidget(login_title)
+
         self.history_list = QListWidget()
+        self.history_list.setObjectName("loginHistoryList")
         self.refresh_login_history()
         layout.addWidget(self.history_list)
-        self.setLayout(layout)
 
     def refresh_conversations(self):
         self.list_conv.clear()
@@ -48,19 +52,3 @@ class HistoryWidget(QWidget):
             logs = self.conv_service.get_login_history(self.main_window.current_user.id)
             for l in logs:
                 self.history_list.addItem(f"{l.login_time} - {l.status}")
-
-    def open_selected(self):
-        pass  # simplifié
-
-    def rename_selected(self):
-        item = self.list_conv.currentItem()
-        if item:
-            new_name, ok = QInputDialog.getText(self, "Renommer", "Nouveau titre :")
-            if ok and new_name:
-                pass
-
-    def toggle_fav(self):
-        pass
-
-    def delete_selected(self):
-        pass

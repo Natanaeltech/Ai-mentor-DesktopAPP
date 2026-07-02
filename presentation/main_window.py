@@ -1,8 +1,9 @@
 from PyQt6.QtWidgets import (
     QMainWindow, QWidget, QHBoxLayout, QVBoxLayout, QStackedWidget,
-    QListWidget, QListWidgetItem, QLabel, QMessageBox, QPushButton
+    QListWidget, QListWidgetItem, QPushButton, QFrame
 )
-from PyQt6.QtCore import Qt
+from PyQt6.QtCore import Qt, QSize
+import qtawesome as qta
 from presentation.login_widget import LoginWidget
 from presentation.register_widget import RegisterWidget
 from presentation.chat_widget import ChatWidget
@@ -31,7 +32,6 @@ class MainWindow(QMainWindow):
         self.setWindowTitle("AI Mentor Desktop")
         self.resize(1100, 750)
 
-        # Repositories
         self.user_repo = SqlUserRepository()
         self.conv_repo = SqlConversationRepository()
         self.history_repo = SqlLoginHistoryRepository()
@@ -40,11 +40,9 @@ class MainWindow(QMainWindow):
         self.quiz_repo = SqlQuizRepository()
         self.doc_repo = SqlDocumentRepository()
 
-        # Clients
         self.llm_client = OllamaClient()
         self.embedding_client = OllamaEmbeddingClient()
 
-        # Services
         self.auth_service = AuthService(self.user_repo, self.history_repo, self.settings_repo)
         self.chat_service = ChatService(self.llm_client, self.conv_repo, self.settings_repo)
         self.conv_service = ConversationService(self.conv_repo, self.history_repo)
@@ -59,27 +57,69 @@ class MainWindow(QMainWindow):
         self.central_stack = QStackedWidget()
         self.setCentralWidget(self.central_stack)
 
-        # Login page
         self.login_widget = LoginWidget(self.auth_service)
         self.login_widget.login_success.connect(self.on_login_success)
         self.login_widget.register_request.connect(self.show_register)
         self.central_stack.addWidget(self.login_widget)
 
-        # Register page
         self.register_widget = RegisterWidget(self.auth_service)
         self.register_widget.registered.connect(self.show_login)
         self.central_stack.addWidget(self.register_widget)
 
-        # Main interface
+        # ---------- Interface principale ----------
         self.main_widget = QWidget()
         main_layout = QHBoxLayout()
+        main_layout.setContentsMargins(0, 0, 0, 0)
+        main_layout.setSpacing(0)
+
+        # ---------- Sidebar ----------
+        sidebar = QWidget()
+        sidebar.setObjectName("sidebar")
+        sidebar.setFixedWidth(200)
+        sidebar_layout = QVBoxLayout(sidebar)
+        sidebar_layout.setContentsMargins(0, 0, 0, 0)
+        sidebar_layout.setSpacing(0)
 
         self.nav_list = QListWidget()
-        self.nav_list.addItems(["Chat", "Historique", "Roadmap", "Quiz", "Documents", "Statistiques", "Paramètres"])
-        self.nav_list.currentRowChanged.connect(self.switch_page)
-        main_layout.addWidget(self.nav_list, 1)
+        self.nav_list.setObjectName("navList")
+        self.nav_list.setIconSize(QSize(20, 20))
 
+        nav_items = [
+            ("Chat", "fa5s.comments"),
+            ("Historique", "fa5s.history"),
+            ("Roadmap", "fa5s.route"),
+            ("Quiz", "fa5s.question-circle"),
+            ("Documents", "fa5s.folder-open"),
+            ("Statistiques", "fa5s.chart-bar"),
+            ("Paramètres", "fa5s.cog")
+        ]
+
+        for text, icon_name in nav_items:
+            item = QListWidgetItem()
+            item.setIcon(qta.icon(icon_name, color='#A6ADC8'))
+            item.setText(text)
+            self.nav_list.addItem(item)
+
+        self.nav_list.currentRowChanged.connect(self.switch_page)
+        sidebar_layout.addWidget(self.nav_list, 1)
+
+        separator = QFrame()
+        separator.setObjectName("sidebarSeparator")
+        separator.setFrameShape(QFrame.Shape.HLine)
+        separator.setFixedHeight(2)
+        sidebar_layout.addWidget(separator)
+
+        logout_btn = QPushButton(" Déconnexion")
+        logout_btn.setIcon(qta.icon('fa5s.sign-out-alt', color='#F38BA8'))
+        logout_btn.setObjectName("logoutButton")
+        logout_btn.clicked.connect(self.logout)
+        sidebar_layout.addWidget(logout_btn)
+
+        main_layout.addWidget(sidebar)
+
+        # ---------- Pages ----------
         self.pages_stack = QStackedWidget()
+        self.pages_stack.setObjectName("pagesStack")
         self.chat_page = ChatWidget(self.chat_service, self)
         self.history_page = HistoryWidget(self.conv_service, self.chat_service, self)
         self.roadmap_page = RoadmapWidget()
@@ -96,7 +136,7 @@ class MainWindow(QMainWindow):
         self.pages_stack.addWidget(self.stats_page)
         self.pages_stack.addWidget(self.settings_page)
 
-        main_layout.addWidget(self.pages_stack, 4)
+        main_layout.addWidget(self.pages_stack, 1)
         self.main_widget.setLayout(main_layout)
         self.central_stack.addWidget(self.main_widget)
 

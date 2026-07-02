@@ -5,11 +5,10 @@ class StatsWidget(QWidget):
         super().__init__()
         self.stats_service = stats_service
         self.main_window = main_window
-        layout = QVBoxLayout()
+        layout = QVBoxLayout(self)
         self.label = QLabel()
         self.update_stats()
         layout.addWidget(self.label)
-        self.setLayout(layout)
 
     def update_stats(self):
         if self.main_window.current_user:

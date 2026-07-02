@@ -8,7 +8,7 @@ class QuizWidget(QWidget):
         self.quiz_service = quiz_service
         self.main_window = main_window
         self.current_quiz = None
-        layout = QVBoxLayout()
+        layout = QVBoxLayout(self)
         self.module_combo = QComboBox()
         self.module_combo.addItems(["Java", "Spring Boot", "Docker", "Linux", "Sécurité"])
         layout.addWidget(self.module_combo)
@@ -25,7 +25,6 @@ class QuizWidget(QWidget):
         layout.addWidget(submit_btn)
         self.result_label = QLabel("")
         layout.addWidget(self.result_label)
-        self.setLayout(layout)
 
     def generate_quiz(self):
         module = self.module_combo.currentText()
