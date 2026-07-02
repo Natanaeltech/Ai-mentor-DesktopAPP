@@ -51,7 +51,7 @@ Chaque couche ne dépend que de la couche intérieure. L'injection de dépendanc
 
 ## Installations
 ```bash
-    https://github.com/Natanaeltech/Ai-mentor-DesktopAPP.git
+    git clone https://github.com/Natanaeltech/Ai-mentor-DesktopAPP.git
     cd ai-mentor-desktop
     python -m venv venv
     source venv/bin/activate   # ou venv\Scripts\activate       sous Windows
