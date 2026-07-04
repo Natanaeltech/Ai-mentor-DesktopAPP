@@ -50,9 +50,19 @@ Chaque couche ne dépend que de la couche intérieure. L'injection de dépendanc
   ollama pull nomic-embed-text   # pour le RAG
 
 ## Installations
+Télécharger les modèles à l’intérieur du conteneur 🐋️ 
+'''text
+
+    docker exec -it ollama ollama pull qwen3
+    docker exec -it ollama ollama pull qwen3-coder
+    docker exec -it ollama ollama pull deepseek-coder
+    docker exec -it ollama ollama pull nomic-embed-text
+
 ```bash
     git clone https://github.com/Natanaeltech/Ai-mentor-DesktopAPP.git
     cd ai-mentor-desktop
     python -m venv venv
     source venv/bin/activate   # ou venv\Scripts\activate       sous Windows
     pip install -r requirements.txt
+
+
